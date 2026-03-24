@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="report_form" model="ir.ui.view">
+    <field name="name">report_form</field>
+    <field name="model">report.model</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                
+                     <group >
+                    
+               <group >
+                 <group >
+                    <field name="start_date" placeholder="enter the date"/>
+                 </group>
+
+                <group >
+                     <field name="end_date" placeholder="enter the date"/>
+                </group>
+               </group>
+           
+            </group>
+            <span > <strong>Partner: </strong> <field name="partner" /></span>
+              
+            
+            
+                
+               <footer> <button string="Print PDF Report" name="action_savee" type="object" class="oe_highlight"/>
+                <button string="Print XLSX Report" name="action_xlsx" type="object" class="oe_highlight"/>
+                
+            </footer>
+             
+            </sheet>
+        </form>
+    </field>
+</record>
+    
+
+
+ <record id="action_report_new" model="ir.actions.act_window">
+        <field name="name">Party Report</field>
+        <field name="res_model">report.model</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        
+
+    </record>
+    <menuitem name="Report" id="report_menu" 
+              action="action_report_new" parent="report_root"/> 
+
+
+
+</odoo>
